@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poseconf"
+version = "0.1.0"
+description = "Conformal pose sets for monocular spacecraft pose estimation, and their coverage under the synthetic-to-hardware shift of SPEED+"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kumardip Basak" }]
+keywords = ["conformal-prediction", "uncertainty", "pose-estimation", "spacecraft", "speed-plus", "distribution-shift"]
+# torch, numpy, scipy, OpenCV and ONNX Runtime are pinned by external/spacecraft-pose-baseline.
+dependencies = ["scikit-learn==1.9.1"]
+
+[project.urls]
+Homepage = "https://github.com/kbasak01/pose-with-error-bars"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "scripts"]
+extend-exclude = ["external"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["poseconf"]

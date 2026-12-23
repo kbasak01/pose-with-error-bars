@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.egg-info/
+.ruff_cache/
+/configs/paths.local.yaml
+/dumps/
+/runs/
+/exports/
+/release/

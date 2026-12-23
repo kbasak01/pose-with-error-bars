@@ -1,0 +1,45 @@
+{
+  "score": "C1",
+  "convention": "abstain_allowed",
+  "alpha": 0.1,
+  "n_cal": 2000,
+  "seed": 20261008,
+  "quantile": 5.386775338116163,
+  "test": {
+    "n_total": 5000,
+    "n_answered": 4738,
+    "n_covered": 4455,
+    "coverage": 0.891,
+    "coverage_ci95": [
+      0.882032621674244,
+      0.8995079315564682
+    ],
+    "answer_rate": 0.9476,
+    "silent_failure_rate": 0.109,
+    "coverage_given_answered": 0.884972562262558,
+    "coverage_given_answered_ci95": [
+      0.8755440918836714,
+      0.8939236371438188
+    ],
+    "radius_px_median": 21.339798247495267
+  },
+  "naive_gaussian": {
+    "q": 2.8615885665909753,
+    "n_answered": 4738,
+    "coverage_given_answered": 0.36091177712114814,
+    "coverage_given_answered_ci95": [
+      0.34722032201507624,
+      0.3747748431051274
+    ]
+  },
+  "repeated_draws": {
+    "repeats": 200,
+    "n_cal": 2000,
+    "n_test": 5000,
+    "mean_coverage": 0.9000499999999999,
+    "sd_coverage": 0.007964639187492096,
+    "mc_se": 0.0005631850379179775,
+    "min_coverage": 0.8734,
+    "max_coverage": 0.9204
+  }
+}

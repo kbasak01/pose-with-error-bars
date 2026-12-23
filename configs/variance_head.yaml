@@ -1,0 +1,34 @@
+run_name: vhead_a2_s1337
+out_root: runs
+keypoint_run: keypoint_a2          # frozen trunk
+seed: 1337
+
+head:
+  in_channels: 256                 # decoder width of the keypoint network
+  hidden_channels: 64
+  num_keypoints: 11
+  sigma_min: 0.05                  # crop px
+  sigma_max: 64.0                  # crop px
+  rho_max: 0.99
+  sigma_init: 2.0                  # crop px
+
+loss:
+  beta: 0.5                        # beta-NLL, Seitzer et al. 2022
+
+train:
+  split: train
+  augmentation: a2
+  epochs: 20
+  batch_size: 48
+  workers: 16
+  pin_memory: true
+  lr: 1.0e-3
+  weight_decay: 0.01
+  lr_gamma: 0.95                   # exponential decay per epoch
+  grad_clip: 1.0
+  amp_dtype: bfloat16
+  tf32: false
+
+selection:                         # lowest NLL on val_tune
+  batch_size: 48
+  workers: 8

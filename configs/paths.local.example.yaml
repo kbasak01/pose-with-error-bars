@@ -1,0 +1,6 @@
+# Copy to configs/paths.local.yaml and edit. Relative paths start at the repository root.
+speedplus_root: external/spacecraft-pose-baseline/data/speedplus      # SPEED+ (camera.json, synthetic/, ...)
+baseline_runs: external/spacecraft-pose-baseline/runs                 # detector/best.pt, keypoint_a2/best.pt
+keypoint_labels: external/spacecraft-pose-baseline/data/labels        # written by `make labels` there
+crop_cache: external/spacecraft-pose-baseline/data/cache/crops_320    # `make cache`; head training and ONNX check
+dumps_root: dumps

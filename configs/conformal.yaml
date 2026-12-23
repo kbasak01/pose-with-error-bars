@@ -1,0 +1,43 @@
+run: keypoint_a2                    # keypoint network of spacecraft-pose-baseline
+crop_source: predicted_crop         # detector box; gt_crop uses the true box (oracle on HIL domains)
+
+splits:
+  seed: 20261006
+  synthetic_validation:
+    val_tune: 0.20                  # normalisers, g(conf), bin edges, variance-head selection
+    val_cal: 0.40                   # conformal quantiles
+    val_test: 0.40                  # evaluation
+  hil:
+    pool_a: 0.50                    # unlabelled images (weighted arm); labels (oracle arms only)
+    pool_b: 0.50                    # evaluation
+
+alpha_grid: [0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50]
+headline_alpha: 0.10
+conventions: [abstain_allowed, answer_required]
+scores: [A1, A2, A3, B1, B2, C1, C2]
+
+repeated_splits:                    # random re-splits of val_cal + val_test vs the exact law
+  n_resplits: 1000
+  seed: 1337
+  ks_min_p: 0.01
+  mean_band_se: 3                   # allowed distance of the mean, in Monte Carlo standard errors
+
+dump:
+  batch_size: 48                    # as in the baseline's evaluation
+  solve_workers: 16                 # sets the PnP chunks, and so RANSAC's seeds
+  solve_seed: 1337
+  decode_threads: 8
+  tf32: false
+  moment_mean_tol_crop_px: 1.0e-3   # heatmap-moment mean vs the decoded coordinate
+
+shift:
+  domains: [synthetic, lightbox, sunlamp]
+  oracle_n: [25, 50, 100, 250, 500, 1000]
+  oracle_draws: 5
+  oracle_seed: 20261007
+  classifier:                       # synthetic val_tune vs poolA, on pooled encoder features
+    C: 1.0
+    max_iter: 5000
+    standardise: true
+    cv_folds: 5
+    cv_seed: 1337

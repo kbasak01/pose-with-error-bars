@@ -1,0 +1,17 @@
+{
+  "score_id": "A1",
+  "alpha": 0.1,
+  "convention": "answer_required",
+  "quantile": 5.768970855977489,
+  "n_cal": 4798,
+  "models": {
+    "keypoint": "keypoint_a2",
+    "detector": "detector"
+  },
+  "normalisers": {
+    "c_R": 0.012076758494987943,
+    "c_t": 0.0032808499816761585
+  },
+  "quaternion_order": "scalar_first",
+  "geometry": null
+}

@@ -1,0 +1,15 @@
+{
+  "score_id": "C1",
+  "alpha": 0.1,
+  "convention": "abstain_allowed",
+  "quantile": 3.469137909085226,
+  "n_cal": 4798,
+  "models": {
+    "keypoint": "keypoint_a2",
+    "detector": "detector",
+    "variance_head": "vhead_a2_s1337"
+  },
+  "normalisers": {},
+  "quaternion_order": "scalar_first",
+  "geometry": null
+}
